@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>你是哪一种风 · 风型人格测试</title>
+<meta name="description" content="32 道题，测出你是哪一种风。附最佳伴侣匹配。" />
+<meta property="og:title" content="你是哪一种风 · 风型人格测试" />
+<meta property="og:description" content="32 道题，测出你是哪一种风。附最佳伴侣匹配。" />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- 背景光晕 -->
+<div class="bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid"></div>
+  <div class="noise"></div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= 首页 ================= -->
+  <section class="screen" id="screen-intro">
+    <div class="hero">
+      <div class="hero-kicker">WIND ARCHETYPE TEST</div>
+      <h1 class="hero-title">
+        你是<br /><span class="grad">哪一种风</span>
+      </h1>
+      <p class="hero-sub">
+        风没有形状，但它有性格。<br />
+        32 道题，找到你的那一种。
+      </p>
+      <div class="hero-meta">
+        <span>32 题</span><i>·</i><span>约 4 分钟</span><i>·</i><span>8 种风型</span>
+      </div>
+      <button class="btn btn-primary" id="btn-start">
+        开始测试 <span class="arrow">→</span>
+      </button>
+      <p class="hero-note">凭第一反应作答，不要想太久。</p>
+    </div>
+
+    <div class="type-strip">
+      <div class="strip-label">八种风型</div>
+      <div class="strip-row" id="type-strip"></div>
+    </div>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-head">
+      <span class="quiz-index" id="q-index">01 / 32</span>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="question-card">
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="options" id="options"></div>
+    </div>
+
+    <p class="quiz-hint">选最像你的那个。第一反应通常最准。</p>
+  </section>
+
+  <!-- ================= 结果 ================= -->
+  <section class="screen" id="screen-result">
+
+    <div class="shared-banner" id="res-shared-banner">
+      <span>这是 TA 分享给你的测试结果</span>
+      <button class="banner-btn" id="btn-take-too">我也要测</button>
+    </div>
+
+    <div class="result-hero">
+      <div class="result-glyph" id="res-glyph">🌀</div>
+      <div class="result-code-row">
+        <span class="pill pill-code" id="res-code">DRF-00</span>
+        <span class="pill pill-rarity">全球 <b id="res-rarity">3.1%</b></span>
+      </div>
+      <div class="result-en" id="res-en">THE DRAFT</div>
+      <h1 class="result-name" id="res-name">穿堂风</h1>
+      <p class="result-tagline" id="res-tagline">你外面在下暴雨，里面没有风。</p>
+      <div class="result-tags" id="res-tags"></div>
+    </div>
+
+    <div class="result-grid">
+      <div class="card card-radar">
+        <div class="card-label">你的气象图</div>
+        <div id="res-radar"></div>
+        <div class="dims" id="res-dims"></div>
+      </div>
+
+      <div class="card card-long">
+        <div class="card-label">关于你</div>
+        <div class="long-text" id="res-long"></div>
+      </div>
+    </div>
+
+    <div class="result-grid two">
+      <div class="card">
+        <div class="card-label good">你的优势</div>
+        <ul class="list list-good" id="res-strengths"></ul>
+      </div>
+      <div class="card">
+        <div class="card-label bad">你的暗面</div>
+        <ul class="list list-bad" id="res-weaknesses"></ul>
+      </div>
+    </div>
+
+    <div class="result-grid two">
+      <div class="card">
+        <div class="card-label">你怎么爱人</div>
+        <p class="love-text" id="res-love"></p>
+      </div>
+      <div class="card">
+        <div class="card-label bad">别踩这些雷</div>
+        <ul class="list list-bad" id="res-redflags"></ul>
+      </div>
+    </div>
+
+    <!-- 灵魂匹配 -->
+    <div class="match-card">
+      <div class="match-head">
+        <span class="match-kicker">SOUL MATCH</span>
+        <h2>你的最佳伴侣</h2>
+        <p class="match-sub">按气象结构算的，不是按星座。</p>
+      </div>
+
+      <div class="match-body">
+        <div class="match-left">
+          <div class="match-glyph" id="match-glyph">🧭</div>
+          <div class="match-name" id="match-name">信风</div>
+          <div class="match-en" id="match-en">Trade Wind</div>
+          <div class="match-pct"><b id="match-pct">82%</b><span>契合度</span></div>
+        </div>
+
+        <div class="match-right">
+          <div class="match-line" id="match-line">穿堂而过 × 扑面而来</div>
+          <div class="match-reason" id="match-reason"></div>
+          <div class="match-stats" id="match-stats"></div>
+        </div>
+      </div>
+
+      <div class="match-portrait-wrap">
+        <div class="card-label">TA 是什么样的人</div>
+        <div class="match-portrait" id="match-portrait"></div>
+      </div>
+    </div>
+
+    <!-- 分享 -->
+    <div class="share-card">
+      <div class="card-label">把结果发出去</div>
+      <p class="share-sub">别人点开链接，就能直接看到你的风型。</p>
+      <div class="share-row">
+        <input class="share-input" id="share-url" readonly />
+        <button class="btn btn-primary btn-sm" id="btn-share">复制链接</button>
+      </div>
+      <div class="share-actions">
+        <button class="btn btn-ghost" id="btn-restart">再测一次</button>
+        <button class="btn btn-ghost back-home">回到首页</button>
+      </div>
+    </div>
+
+    <!-- 只有定制链接才会出现的那个点 -->
+    <div class="easter" id="easter" style="display:none">
+      <button class="easter-dot" id="easter-dot" type="button" aria-label="…">·</button>
+      <div class="easter-body" id="easter-body">
+        <p>不管你怎么答，都会是这里。</p>
+        <p>因为这条链接，是为你一个人做的。</p>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="data/types.js"></script>
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+<script>
+  /* 首页的风型预览 */
+  (function () {
+    const row = document.getElementById('type-strip');
+    if (!row) return;
+    TYPE_ORDER.forEach(function (k) {
+      const t = TYPES[k];
+      const el = document.createElement('div');
+      el.className = 'strip-item';
+      el.style.setProperty('--c', t.color);
+      el.innerHTML = '<span class="si-g">' + t.glyph + '</span><span class="si-n">' + t.name + '</span>';
+      row.appendChild(el);
+    });
+  })();
+
+  document.getElementById('btn-take-too').addEventListener('click', function () {
+    document.getElementById('btn-start').click();
+  });
+</script>
+</body>
+</html>
